@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My applications - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .auth-card.wide { max-width: 640px; }
+
+    .app-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 6px;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+    }
+    .app-row:hover { background: var(--surface-3); }
+    .app-row .t { font-weight: 600; }
+    .app-row .s { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .app-row.gone .t { color: var(--muted); }
+
+    .st {
+      flex-shrink: 0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .st.seen { background: #e6effa; color: #2b5ea8; }
+    .st.accepted { background: #e3f4e8; color: #1f7a3d; }
+    .st.rejected { background: #f6e5e8; color: #a23a4f; }
+
+    @media (prefers-color-scheme: dark) {
+      .st.seen { background: #223348; color: #8fb8ee; }
+      .st.accepted { background: #1f3a29; color: #7fd49a; }
+      .st.rejected { background: #40242b; color: #eba0ae; }
+    }
+    [data-theme="dark"] .st.seen { background: #223348; color: #8fb8ee; }
+    [data-theme="dark"] .st.accepted { background: #1f3a29; color: #7fd49a; }
+    [data-theme="dark"] .st.rejected { background: #40242b; color: #eba0ae; }
+    [data-theme="light"] .st.seen { background: #e6effa; color: #2b5ea8; }
+    [data-theme="light"] .st.accepted { background: #e3f4e8; color: #1f7a3d; }
+    [data-theme="light"] .st.rejected { background: #f6e5e8; color: #a23a4f; }
+
+    .find-btn {
+      display: block;
+      text-align: center;
+      margin: 14px 0 6px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card wide">
+      <h2>My applications</h2>
+      <p class="note" id="intro">The jobs you applied for and what the company decided.</p>
+
+      <p id="msg"></p>
+
+      <div id="list"></div>
+
+      <a href="index.html" class="find-btn" id="findBtn" hidden>Find a job</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="my-applications.js"></script>
+</body>
+</html>
