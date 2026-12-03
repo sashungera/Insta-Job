@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .auth-card.wide { max-width: 640px; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .job-photo {
+      height: 140px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+    }
+
+    #jobTitle { font-size: 1.5rem; }
+    .company-name { color: var(--muted); margin: 2px 0 10px; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+      padding: 14px;
+      background: #faf7f8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .facts span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .auth-card h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+    .text { white-space: pre-wrap; line-height: 1.5; }
+    .company-box p { margin-bottom: 8px; line-height: 1.5; }
+    .company-box a { color: var(--accent); }
+
+    .more-job {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text);
+    }
+    .more-job .s { font-size: 0.8rem; color: var(--muted); }
+
+    #applyBtn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #applyBox { margin-top: 24px; }
+    #applyBox #applyBtn { margin-top: 0; }
+
+    .auth-card form button.ghost {
+      margin-top: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    #withdrawBtn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #appliedText { font-weight: 600; }
+
+    #applyMsg { margin-top: 12px; font-size: 0.9rem; text-align: center; }
+    #applyMsg.error { color: #b3423a; }
+    #applyMsg.ok { color: #3d7a4f; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card wide">
+      <a href="index.html" id="back" class="back">&larr; Back to jobs</a>
+
+      <p id="msg"></p>
+
+      <div id="jobBox" hidden>
+        <div class="job-photo" id="jobPhoto"></div>
+        <h2 id="jobTitle"></h2>
+        <div class="company-name" id="jobCompany"></div>
+        <div class="tags" id="jobTags"></div>
+
+        <div class="facts">
+          <div><span>Pay</span><b id="jobPay"></b></div>
+          <div><span>City</span><b id="jobCity"></b></div>
+          <div><span>Shift</span><b id="jobShift"></b></div>
+          <div><span>Days</span><b id="jobDays"></b></div>
+          <div id="hoursRow"><span>Hours</span><b id="jobHours"></b></div>
+        </div>
+
+        <div id="descBox">
+          <h3>About the job</h3>
+          <p class="text" id="jobDesc"></p>
+        </div>
+
+        <h3>About the company</h3>
+        <div class="company-box" id="companyBox">
+          <p class="text" id="companyAbout"></p>
+          <p id="companyAddress"></p>
+          <p id="companyPhoneRow">Phone: <a id="companyPhone"></a></p>
+          <p id="companyWebsiteRow"><a id="companyWebsite" target="_blank" rel="noopener noreferrer"></a></p>
+          <p id="companyEmpty" class="note" hidden>This company has not added details yet.</p>
+        </div>
+
+        <div id="moreBox" hidden>
+          <h3>More jobs from this company</h3>
+          <div id="moreJobs"></div>
+        </div>
+
+        <div id="applyBox">
+          <p class="note" id="applyNote" hidden></p>
+
+          <button type="button" id="applyBtn">Apply</button>
+
+          <form id="applyForm" hidden>
+            <label>Message to the company (optional)
+              <textarea id="applyMessage" maxlength="300" rows="3"
+                        placeholder="A few words about why you want this job"></textarea>
+            </label>
+
+            <label>How can the company reach you? (optional)
+              <input type="text" id="applyContact" maxlength="80"
+                     placeholder="Phone or email">
+            </label>
+
+            <p class="note">
+              The company will see your profile (name, city, school, experience, skills)
+              and this message. Only share contact details you are comfortable with.
+              <a href="profile.html">Edit my profile</a>
+            </p>
+
+            <button type="submit" id="sendBtn">Send application</button>
+            <button type="button" id="cancelApply" class="ghost">Cancel</button>
+          </form>
+
+          <div id="appliedBox" hidden>
+            <p id="appliedText"></p>
+            <button type="button" id="withdrawBtn">Withdraw application</button>
+          </div>
+
+          <p id="applyMsg"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="job.js"></script>
+</body>
+</html>

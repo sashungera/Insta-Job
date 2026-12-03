@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header class="top">
+    <span class="logo">instajob</span>
+    <div id="account"></div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="center">
+      <h1>Find your first job</h1>
+      <p class="sub">Part-time and seasonal jobs for 16-18 year olds</p>
+
+      <div class="search">
+        <div class="filters">
+          <label>Kind of job
+            <select id="role">
+              <option value="">Any job</option>
+              <option value="waiter">Waiter</option>
+              <option value="cook">Cook / fast food</option>
+              <option value="loader">Carrying things</option>
+              <option value="barista">Barista</option>
+              <option value="shop">Shop assistant</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>City
+            <select id="city">
+              <option value="">Any city</option>
+              <option>Sofia</option>
+              <option>Plovdiv</option>
+              <option>Varna</option>
+              <option>Burgas</option>
+            </select>
+          </label>
+
+          <label>Type
+            <select id="type">
+              <option value="">Any type</option>
+              <option value="part-time">Part-time</option>
+              <option value="one-day">One-day gig</option>
+              <option value="seasonal">Seasonal</option>
+            </select>
+          </label>
+
+          <div class="days">
+            <div class="field-title">Days you can work</div>
+            <div class="day-chips" id="dayChips">
+              <button type="button" class="chip" data-day="mon" title="Monday">Mon</button>
+              <button type="button" class="chip" data-day="tue" title="Tuesday">Tue</button>
+              <button type="button" class="chip" data-day="wed" title="Wednesday">Wed</button>
+              <button type="button" class="chip" data-day="thu" title="Thursday">Thu</button>
+              <button type="button" class="chip" data-day="fri" title="Friday">Fri</button>
+              <button type="button" class="chip" data-day="sat" title="Saturday">Sat</button>
+              <button type="button" class="chip" data-day="sun" title="Sunday">Sun</button>
+            </div>
+          </div>
+
+          <div class="time">
+            <div class="field-title">
+              Hours you can work: <b id="timeText">06:00 - 22:00</b>
+            </div>
+            <div class="range-wrap">
+              <div class="range-track"></div>
+              <div class="range-fill" id="rangeFill"></div>
+              <input type="range" id="fromHour" min="6" max="22" step="1" value="6">
+              <input type="range" id="toHour" min="6" max="22" step="1" value="22">
+            </div>
+            <div class="range-scale">
+              <span>06:00</span><span>14:00</span><span>22:00</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="go" disabled>Search jobs</button>
+        <p class="hint" id="hint">Choose at least one filter to search</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" hidden>
+    <p id="count"></p>
+    <div id="results" class="grid"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

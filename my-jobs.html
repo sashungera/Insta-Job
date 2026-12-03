@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My jobs - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .auth-card.wide { max-width: 640px; }
+
+    .create-btn {
+      display: block;
+      text-align: center;
+      margin: 14px 0 6px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .my-job {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .my-job .t { font-weight: 600; }
+    .my-job .s { font-size: 0.8rem; color: var(--muted); }
+    .my-job .btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .small-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .apps { padding: 0 0 8px; }
+    .app-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 6px;
+      border-top: 1px dashed var(--line);
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 8px;
+    }
+    .app-link:hover { background: #faf7f8; }
+    .app-link .n { font-weight: 600; font-size: 0.95rem; }
+    .app-link .n.new { color: var(--accent); }
+    .app-link .m { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card wide">
+      <h2>My jobs</h2>
+      <p class="note" id="blocked" hidden></p>
+
+      <a href="post-job.html" class="create-btn" id="createBtn" hidden>+ Create a job</a>
+
+      <p id="msg"></p>
+
+      <div id="myJobs"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="my-jobs.js"></script>
+</body>
+</html>

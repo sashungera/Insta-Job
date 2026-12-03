@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applicant - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .auth-card.wide { max-width: 640px; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    #aName { font-size: 1.5rem; }
+    .sub2 { color: var(--muted); margin: 2px 0 6px; }
+
+    .auth-card h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+
+    .drow {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .dl { font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
+    .dv { white-space: pre-wrap; line-height: 1.5; }
+
+    #saved { color: #3d7a4f; font-size: 0.85rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card wide">
+      <a href="my-jobs.html" id="backLink" class="back">&larr; Back to applicants</a>
+
+      <p id="msg"></p>
+
+      <div id="box" hidden>
+        <h2 id="aName"></h2>
+        <div class="sub2" id="aCity"></div>
+
+        <h3>Profile</h3>
+        <div id="profileRows"></div>
+        <p class="note" id="noProfile" hidden>This applicant has not filled in a profile yet.</p>
+
+        <h3>Application</h3>
+        <div id="appRows"></div>
+
+        <label>Status
+          <select id="status"></select>
+        </label>
+        <div id="saved"></div>
+
+        <p class="note">
+          This information is private. Use it only to decide about this job and
+          do not share it with anyone else.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="applicant.js"></script>
+</body>
+</html>

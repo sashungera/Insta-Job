@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    [hidden] { display: none !important; }
+
+    .login-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 48px;
+    }
+
+    .login-card {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      width: 100%;
+      max-width: 880px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(60, 40, 70, 0.12);
+    }
+
+    /* Left panel */
+    .brand-panel {
+      background: var(--grad);
+      color: #fff;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .brand-logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-panel h2 { font-size: 1.6rem; line-height: 1.25; }
+    .brand-panel ul { list-style: none; display: grid; gap: 10px; margin-top: 6px; }
+    .brand-panel li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
+    .brand-panel li::before {
+      content: "\2713";
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Form panel */
+    .form-panel { padding: 36px 34px; }
+    .form-panel h1 { font-size: 1.6rem; }
+    .lead { color: var(--muted); margin: 6px 0 20px; font-size: 0.95rem; }
+
+    .seg {
+      display: flex;
+      background: #f3eff1;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 22px;
+    }
+    .seg .tab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg .tab.on {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(60, 40, 70, 0.15);
+    }
+
+    .field { margin-top: 14px; }
+    .field > label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 13px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus,
+    .field select:focus {
+      outline: 3px solid rgba(176, 79, 110, 0.18);
+      border-color: var(--accent);
+    }
+    .field input.bad,
+    .field select.bad { border-color: #b3423a; }
+
+    .pw { position: relative; }
+    .pw input { padding-right: 70px; }
+    .pw button {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .err { display: block; min-height: 0; margin-top: 5px; font-size: 0.8rem; color: #b3423a; }
+    .err:empty { display: none; }
+
+    #pwHint { margin-top: 5px; font-size: 0.8rem; color: var(--muted); }
+    #pwHint.ok { color: #3d7a4f; }
+
+    #submitBtn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #submitBtn:disabled { opacity: 0.65; cursor: wait; }
+
+    #msg {
+      margin-top: 14px;
+      padding: 0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    #msg.error, #msg.ok { padding: 10px 12px; border-radius: 10px; }
+    #msg.error { background: #fbeceb; color: #b3423a; }
+    #msg.ok { background: #e9f4ec; color: #3d7a4f; }
+    #msg:empty { display: none; }
+
+    .form-panel .note { margin-top: 18px; text-align: center; }
+    .form-panel .note a { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .login-card { grid-template-columns: 1fr; }
+      .brand-panel { padding: 24px 24px; gap: 8px; }
+      .brand-panel ul { display: none; }
+      .brand-panel h2 { font-size: 1.25rem; }
+      .form-panel { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+  </header>
+
+  <main class="login-wrap">
+    <section class="login-card">
+      <aside class="brand-panel">
+        <div class="brand-logo">instajob</div>
+        <h2>Your first job starts here</h2>
+        <ul>
+          <li>Made only for teenagers aged 16-18</li>
+          <li>Search by city, days and hours</li>
+          <li>Apply in one tap with your profile</li>
+        </ul>
+      </aside>
+
+      <div class="form-panel">
+        <h1 id="formTitle">Welcome back</h1>
+        <p class="lead" id="formLead">Log in to find and apply for jobs.</p>
+
+        <div class="seg">
+          <button type="button" class="tab on" data-mode="login">Log in</button>
+          <button type="button" class="tab" data-mode="signup">Sign up</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <div class="field" id="nameField" hidden>
+            <label for="name">Your name (first name is enough)</label>
+            <input type="text" id="name" maxlength="80" autocomplete="given-name">
+            <span class="err" id="nameErr"></span>
+          </div>
+
+          <div class="field" id="cityField" hidden>
+            <label for="city">City</label>
+            <select id="city">
+              <option value="">Choose city</option>
+              <option>Sofia</option>
+              <option>Plovdiv</option>
+              <option>Varna</option>
+              <option>Burgas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+            <span class="err" id="emailErr"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input type="password" id="password" autocomplete="current-password">
+              <button type="button" id="togglePw" aria-label="Show password">Show</button>
+            </div>
+            <div id="pwHint" hidden>At least 8 characters</div>
+            <span class="err" id="passErr"></span>
+          </div>
+
+          <button type="submit" id="submitBtn">Log in</button>
+        </form>
+
+        <p id="msg"></p>
+        <p class="note">Are you a company? <a href="contact.html#companies">Contact us</a> to get a job place account.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

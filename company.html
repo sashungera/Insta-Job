@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company details - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>Company details</h2>
+      <p class="note">
+        This is shown to everyone on your job pages. Use a business phone number,
+        not a private one.
+      </p>
+      <p class="note" id="blocked" hidden></p>
+
+      <form id="companyForm" hidden>
+        <label>About the company
+          <textarea id="about" maxlength="600" rows="5"
+                    placeholder="What you do, what the team is like, why teens would like to work with you"></textarea>
+        </label>
+
+        <label>Address
+          <input type="text" id="address" maxlength="120"
+                 placeholder="Street and number, city">
+        </label>
+
+        <label>Phone number for contact
+          <input type="tel" id="phone" maxlength="30"
+                 placeholder="+359 ...">
+        </label>
+
+        <label>Website (optional)
+          <input type="text" id="website" maxlength="100"
+                 placeholder="https://www.example.com">
+        </label>
+
+        <button type="submit" id="saveBtn">Save</button>
+      </form>
+
+      <p id="msg"></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="company.js"></script>
+</body>
+</html>

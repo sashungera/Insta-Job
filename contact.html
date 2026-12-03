@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="page">
+    <h1>Contact us</h1>
+    <p class="lead">Questions, ideas or a problem with a job? Write to us.</p>
+
+    <div class="cards">
+      <div class="info-card">
+        <div class="k">Email</div>
+        <a id="cEmail"></a>
+      </div>
+      <div class="info-card" id="phoneCard" hidden>
+        <div class="k">Phone</div>
+        <a id="cPhone"></a>
+      </div>
+      <div class="info-card" id="addrCard" hidden>
+        <div class="k">Address</div>
+        <div class="v" id="cAddress"></div>
+      </div>
+    </div>
+
+    <section class="box" id="companies">
+      <h2>Are you a company?</h2>
+      <p>
+        Company accounts are created by us after we check the company. Write to us
+        with your company name, city and a phone number, and we will get back to you.
+      </p>
+      <a class="btn" id="cEmailBtn">Write to us</a>
+    </section>
+
+    <section class="box">
+      <h2>Quick answers</h2>
+
+      <details>
+        <summary>Who is instajob for?</summary>
+        <p>Teenagers aged 16-18 who are looking for their first job, and companies that want to hire them.</p>
+      </details>
+
+      <details>
+        <summary>Who can see my profile?</summary>
+        <p>Only a company you apply to. Companies cannot browse teenagers' profiles.</p>
+      </details>
+
+      <details>
+        <summary>How do I delete my account?</summary>
+        <p>Write to us from the email you signed up with and ask us to delete your account and data.</p>
+      </details>
+
+      <details>
+        <summary>A job looks wrong or unsafe. What should I do?</summary>
+        <p>Send us the link to the job and tell us what looks wrong. We will check it and take it down if needed.</p>
+      </details>
+
+      <details>
+        <summary>How does a company get an account?</summary>
+        <p>Write to us using the button above. We check the company first and then create the account.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script>
+    // Contact details come from SITE at the top of header.js
+    const emailLink = document.getElementById("cEmail");
+    emailLink.textContent = SITE.email;
+    emailLink.href = "mailto:" + SITE.email;
+
+    document.getElementById("cEmailBtn").href =
+      "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Company account request");
+
+    if (SITE.phone) {
+      const phone = document.getElementById("cPhone");
+      phone.textContent = SITE.phone;
+      phone.href = "tel:" + SITE.phone.replace(/[^0-9+]/g, "");
+      document.getElementById("phoneCard").hidden = false;
+    }
+
+    if (SITE.address) {
+      document.getElementById("cAddress").textContent = SITE.address;
+      document.getElementById("addrCard").hidden = false;
+    }
+  </script>
+</body>
+</html>

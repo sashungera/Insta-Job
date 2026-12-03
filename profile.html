@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>My profile</h2>
+      <p class="note">
+        Everything here is optional. Keep it short.
+        Do not write your phone number or home address.
+      </p>
+
+      <p class="note" id="employerNote" hidden>
+        Company accounts are managed by instajob. Contact us to change your details.
+      </p>
+
+      <form id="profileForm">
+        <label>Your name (first name is enough)
+          <input type="text" id="fullName" maxlength="80">
+        </label>
+
+        <label>City
+          <select id="city">
+            <option value="">Choose city</option>
+            <option>Sofia</option>
+            <option>Plovdiv</option>
+            <option>Varna</option>
+            <option>Burgas</option>
+          </select>
+        </label>
+
+        <label>Where do you study?
+          <input type="text" id="school" maxlength="100"
+                 placeholder="School or university, grade or year">
+        </label>
+
+        <label>Experience
+          <textarea id="experience" maxlength="300" rows="3"
+                    placeholder="Any jobs, volunteering, school projects, sports..."></textarea>
+        </label>
+
+        <label>Skills
+          <textarea id="skills" maxlength="200" rows="2"
+                    placeholder="Languages, working with people, computers..."></textarea>
+        </label>
+
+        <label>Anything else about you
+          <textarea id="about" maxlength="300" rows="3"
+                    placeholder="A few words so a company gets to know you"></textarea>
+        </label>
+
+        <button type="submit" id="saveBtn">Save</button>
+      </form>
+
+      <p id="msg"></p>
+      <p class="note">Companies will see your profile only when you apply to one of their jobs.</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

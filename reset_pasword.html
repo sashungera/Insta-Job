@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a new password - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>.note a { color: var(--accent); }</style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>Choose a new password</h2>
+      <p class="note" id="status">Checking your link...</p>
+
+      <form id="form" novalidate hidden>
+        <label>New password (at least 8 characters)
+          <input type="password" id="pw1" autocomplete="new-password">
+        </label>
+        <label>Repeat the new password
+          <input type="password" id="pw2" autocomplete="new-password">
+        </label>
+        <button type="submit" id="btn">Save new password</button>
+      </form>
+
+      <p id="msg"></p>
+      <p class="note" id="again" hidden><a href="forgot-password.html">Send me a new link</a></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script>
+    // Did the person arrive from the email link? (Checked before anything is cleaned from the address)
+    const fromLink = /type=recovery/.test(location.hash) ||
+                     new URLSearchParams(location.search).has("code");
+    const hasError = /error(_code|_description)?=/.test(location.hash);
+
+    const statusEl = document.getElementById("status");
+    const formEl = document.getElementById("form");
+    const againEl = document.getElementById("again");
+    const pw1 = document.getElementById("pw1");
+    const pw2 = document.getElementById("pw2");
+    const btn = document.getElementById("btn");
+    const msgEl = document.getElementById("msg");
+
+    let formShown = false;
+
+    function showMsg(text, isError) {
+      msgEl.textContent = text;
+      msgEl.className = isError ? "error" : "ok";
+    }
+
+    function showForm() {
+      if (formShown) return;
+      formShown = true;
+      statusEl.hidden = true;
+      againEl.hidden = true;
+      formEl.hidden = false;
+      pw1.focus();
+    }
+
+    function showInvalid() {
+      if (formShown) return;
+      statusEl.hidden = false;
+      statusEl.textContent = "This link is invalid or has expired.";
+      againEl.hidden = false;
+    }
+
+    function friendly(message) {
+      const m = String(message || "").toLowerCase();
+      if (m.includes("different from the old") || m.includes("same_password")) {
+        return "Choose a password that is different from your old one.";
+      }
+      if (m.includes("session") || m.includes("jwt") || m.includes("not authenticated")) {
+        return "This link has expired. Request a new one.";
+      }
+      if (m.includes("weak") || m.includes("characters")) {
+        return "Choose a stronger password (at least 8 characters).";
+      }
+      if (m.includes("fetch") || m.includes("network")) {
+        return "Could not reach the server. Check your internet connection.";
+      }
+      return "Could not save the password. Try again.";
+    }
+
+    // The email link signs the person in for a moment so the password can be changed
+    sb.auth.onAuthStateChange(function (event, session) {
+      if (event === "PASSWORD_RECOVERY") {
+        showForm();
+      } else if (fromLink && session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
+        showForm();
+      }
+    });
+
+    if (hasError) {
+      showInvalid();
+    } else {
+      setTimeout(showInvalid, 5000);
+    }
+
+    formEl.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      showMsg("", false);
+
+      if (pw1.value.length < 8) {
+        showMsg("Use at least 8 characters.", true);
+        return;
+      }
+      if (pw1.value !== pw2.value) {
+        showMsg("The two passwords are not the same.", true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Please wait...";
+
+      try {
+        const res = await sb.auth.updateUser({ password: pw1.value });
+        if (res.error) {
+          showMsg(friendly(res.error.message), true);
+          return;
+        }
+        showMsg("Your password was changed. Taking you to the site...", false);
+        formEl.hidden = true;
+        setTimeout(function () { location.href = "index.html"; }, 1800);
+      } catch (err) {
+        showMsg("Something went wrong. Try again.", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save new password";
+      }
+    });
+  </script>
+</body>
+</html>

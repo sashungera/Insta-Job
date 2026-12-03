@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a job - instajob-bg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .auth-card.wide { max-width: 640px; }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Day buttons inside the form must not look like the big Save button */
+    .auth-card form .chip {
+      width: auto;
+      margin-top: 0;
+      padding: 12px 0;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .auth-card form .chip.on {
+      background: var(--grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">instajob</a>
+    <div id="account"></div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card wide">
+      <a href="my-jobs.html" class="back">&larr; Back to my jobs</a>
+
+      <h2 id="formTitle">Create a job</h2>
+      <p class="note" id="blocked" hidden></p>
+
+      <form id="jobForm" hidden>
+        <label>Job title
+          <input type="text" id="title" maxlength="80" placeholder="For example: Waiter">
+        </label>
+
+        <div class="two">
+          <label>Kind of job
+            <select id="role">
+              <option value="waiter">Waiter</option>
+              <option value="cook">Cook / fast food</option>
+              <option value="loader">Carrying things</option>
+              <option value="barista">Barista</option>
+              <option value="shop">Shop assistant</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>City
+            <select id="city">
+              <option>Sofia</option>
+              <option>Plovdiv</option>
+              <option>Varna</option>
+              <option>Burgas</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Type
+          <select id="type">
+            <option value="part-time">Part-time</option>
+            <option value="one-day">One-day gig</option>
+            <option value="seasonal">Seasonal</option>
+          </select>
+        </label>
+
+        <div class="field-title" style="margin-top:14px">Working days</div>
+        <div class="day-chips" id="dayChips">
+          <button type="button" class="chip" data-day="mon">Mon</button>
+          <button type="button" class="chip" data-day="tue">Tue</button>
+          <button type="button" class="chip" data-day="wed">Wed</button>
+          <button type="button" class="chip" data-day="thu">Thu</button>
+          <button type="button" class="chip" data-day="fri">Fri</button>
+          <button type="button" class="chip" data-day="sat">Sat</button>
+          <button type="button" class="chip" data-day="sun">Sun</button>
+        </div>
+
+        <div class="two">
+          <label>Shift starts
+            <select id="startHour"></select>
+          </label>
+          <label>Shift ends
+            <select id="endHour"></select>
+          </label>
+        </div>
+
+        <div class="two">
+          <label>Pay
+            <input type="text" id="pay" maxlength="40" placeholder="For example: 8 EUR/h">
+          </label>
+          <label>Hours (optional)
+            <input type="text" id="hours" maxlength="40" placeholder="For example: 15 h/week">
+          </label>
+        </div>
+
+        <label>Description (optional)
+          <textarea id="description" maxlength="500" rows="3"
+                    placeholder="A few words about the job. No private phone numbers."></textarea>
+        </label>
+
+        <button type="submit" id="saveBtn">Post job</button>
+      </form>
+
+      <p id="msg"></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="header.js"></script>
+  <script src="post-job.js"></script>
+</body>
+</html>
