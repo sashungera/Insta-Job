@@ -2,11 +2,20 @@
 // Change the contact details here. They are used in the footer and on the contact page.
 const SITE = {
   name: "instajob-bg",
-  tagline: "Jobs made for teenagers aged 16-18.",
+  tagline: "Работа, създадена за тийнейджъри на 16–18 години.",
   email: "contact@instajob-bg.com",
   phone: "",      // optional, for example "+359 88 123 4567". Leave empty to hide it.
   address: ""     // optional, for example "Sofia, Bulgaria". Leave empty to hide it.
 };
+
+// ---------- Bulgarian names for values stored in the database ----------
+// The database keeps English values (for example "Sofia"). Only the shown text is Bulgarian.
+const CITY_LABELS = { Sofia: "София", Plovdiv: "Пловдив", Varna: "Варна", Burgas: "Бургас" };
+const TYPE_LABELS = { "part-time": "На непълен ден", "one-day": "Еднодневна", seasonal: "Сезонна" };
+
+function cityLabel(city) { return CITY_LABELS[city] || city; }
+function typeLabel(type) { return TYPE_LABELS[type] || type; }
+function formatDate(iso) { return new Date(iso).toLocaleDateString("bg-BG"); }
 
 // ---------- theme: auto (follows the device), light or dark ----------
 const THEME_KEY = "instajob-theme";
@@ -69,7 +78,7 @@ async function loadHeader() {
     const login = document.createElement("a");
     login.className = "nav-btn";
     login.href = "login.html";
-    login.textContent = "Log in";
+    login.textContent = "Вход";
     box.appendChild(login);
     return;
   }
@@ -89,10 +98,10 @@ async function loadHeader() {
   if (profile) {
     if (profile.role === "employer") {
       name = profile.company_name || name;
-      badgeText = profile.verified ? "Job place" : "Job place - waiting for approval";
+      badgeText = profile.verified ? "Фирма" : "Фирма – чака одобрение";
     } else {
       name = profile.full_name || name;
-      badgeText = "Job seeker";
+      badgeText = "Кандидат";
     }
   }
 
@@ -118,19 +127,19 @@ async function loadHeader() {
   }
 
   if (profile && profile.role === "user") {
-    addLink("my-applications.html", "My applications");
-    addLink("profile.html", "My profile");
+    addLink("my-applications.html", "Моите кандидатури");
+    addLink("profile.html", "Моят профил");
   }
 
   if (profile && profile.role === "employer" && profile.verified) {
-    addLink("my-jobs.html", "My jobs");
-    addLink("company.html", "Company");
+    addLink("my-jobs.html", "Моите обяви");
+    addLink("company.html", "Фирма");
   }
 
   const out = document.createElement("button");
   out.className = "nav-btn light";
   out.type = "button";
-  out.textContent = "Log out";
+  out.textContent = "Изход";
   out.addEventListener("click", async function () {
     await sb.auth.signOut();
     location.href = "index.html";
@@ -166,23 +175,23 @@ function loadFooter() {
   inner.appendChild(brand);
 
   const teens = el("div", "f-col");
-  teens.appendChild(el("h4", "", "For teens"));
-  link(teens, "index.html", "Find a job");
-  link(teens, "login.html", "Log in or sign up");
+  teens.appendChild(el("h4", "", "За тийнейджъри"));
+  link(teens, "index.html", "Намери работа");
+  link(teens, "login.html", "Вход или регистрация");
   inner.appendChild(teens);
 
   const companies = el("div", "f-col");
-  companies.appendChild(el("h4", "", "For companies"));
-  link(companies, "contact.html#companies", "Get a company account");
-  link(companies, "login.html", "Company log in");
+  companies.appendChild(el("h4", "", "За фирми"));
+  link(companies, "contact.html#companies", "Заяви фирмен акаунт");
+  link(companies, "login.html", "Вход за фирми");
   inner.appendChild(companies);
 
   const about = el("div", "f-col");
-  about.appendChild(el("h4", "", "About"));
-  link(about, "about.html", "About us");
-  link(about, "contact.html", "Contact");
+  about.appendChild(el("h4", "", "За instajob"));
+  link(about, "about.html", "За нас");
+  link(about, "contact.html", "Контакти");
   link(about, "mailto:" + SITE.email, SITE.email);
-  const pwLink = link(about, "change-password.html", "Change password");
+  const pwLink = link(about, "change-password.html", "Смяна на парола");
   pwLink.id = "footerPwLink";
   pwLink.style.display = "none";
   inner.appendChild(about);
@@ -191,13 +200,13 @@ function loadFooter() {
 
   const bottom = el("div", "f-bottom");
   bottom.appendChild(el("span", "",
-    "\u00A9 " + new Date().getFullYear() + " " + SITE.name + ". All rights reserved."));
+    "© " + new Date().getFullYear() + " " + SITE.name + ". Всички права запазени."));
 
   const switcher = el("div", "theme-switch");
-  switcher.appendChild(el("span", "", "Theme"));
+  switcher.appendChild(el("span", "", "Тема"));
   const group = el("div", "theme-group");
   const current = getTheme();
-  [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].forEach(function (pair) {
+  [["auto", "Авто"], ["light", "Светла"], ["dark", "Тъмна"]].forEach(function (pair) {
     const b = el("button", "theme-btn", pair[1]);
     b.type = "button";
     b.dataset.theme = pair[0];

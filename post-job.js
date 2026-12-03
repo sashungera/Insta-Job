@@ -68,7 +68,7 @@ async function loadForEdit() {
     .maybeSingle();
 
   if (res.error || !res.data) {
-    showMsg("That job was not found.", true);
+    showMsg("Тази обява не е намерена.", true);
     editId = null;
     return;
   }
@@ -87,8 +87,8 @@ async function loadForEdit() {
     c.classList.toggle("on", j.days.includes(c.dataset.day));
   });
 
-  formTitleEl.textContent = "Edit job";
-  saveBtn.textContent = "Save changes";
+  formTitleEl.textContent = "Редактирай обявата";
+  saveBtn.textContent = "Запази промените";
 }
 
 async function init() {
@@ -111,17 +111,17 @@ async function init() {
     .maybeSingle();
 
   if (res.error || !res.data) {
-    block("Could not load your account. Try again later.");
+    block("Акаунтът ти не можа да се зареди. Опитай по-късно.");
     return;
   }
 
   if (res.data.role !== "employer") {
-    block("Only job place accounts can post jobs.");
+    block("Само фирмени акаунти могат да публикуват обяви.");
     return;
   }
 
   if (!res.data.verified) {
-    block("Your account is waiting for approval.");
+    block("Акаунтът ти чака одобрение.");
     return;
   }
 
@@ -143,19 +143,19 @@ formEl.addEventListener("submit", async function (e) {
   const end = Number(endEl.value);
 
   if (title.length < 3) {
-    showMsg("Write a job title (at least 3 characters).", true);
+    showMsg("Напиши име на обявата (поне 3 символа).", true);
     return;
   }
   if (pay === "") {
-    showMsg("Write the pay.", true);
+    showMsg("Напиши заплащането.", true);
     return;
   }
   if (days.length === 0) {
-    showMsg("Choose at least one working day.", true);
+    showMsg("Избери поне един работен ден.", true);
     return;
   }
   if (end <= start) {
-    showMsg("The shift must end after it starts.", true);
+    showMsg("Смяната трябва да свършва след като започва.", true);
     return;
   }
 
@@ -178,20 +178,20 @@ formEl.addEventListener("submit", async function (e) {
     if (editId) {
       const res = await sb.from("jobs").update(values).eq("id", editId);
       if (res.error) {
-        showMsg("Could not save: " + res.error.message, true);
+        showMsg("Неуспешно запазване: " + res.error.message, true);
       } else {
         location.href = "my-jobs.html?done=saved";
       }
     } else {
       const res = await sb.from("jobs").insert(values);
       if (res.error) {
-        showMsg("Could not post: " + res.error.message, true);
+        showMsg("Неуспешно публикуване: " + res.error.message, true);
       } else {
         location.href = "my-jobs.html?done=posted";
       }
     }
   } catch (err) {
-    showMsg("Something went wrong. Try again.", true);
+    showMsg("Нещо се обърка. Опитай пак.", true);
   } finally {
     saveBtn.disabled = false;
   }

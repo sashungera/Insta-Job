@@ -38,17 +38,17 @@ async function init() {
     .maybeSingle();
 
   if (prof.error || !prof.data) {
-    block("Could not load your account. Try again later.");
+    block("Акаунтът ти не можа да се зареди. Опитай по-късно.");
     return;
   }
 
   if (prof.data.role !== "employer") {
-    block("Only job place accounts have company details.");
+    block("Само фирмени акаунти имат данни за фирма.");
     return;
   }
 
   if (!prof.data.verified) {
-    block("Your account is waiting for approval.");
+    block("Акаунтът ти чака одобрение.");
     return;
   }
 
@@ -75,7 +75,7 @@ formEl.addEventListener("submit", async function (e) {
 
   const phone = phoneEl.value.trim();
   if (phone !== "" && !/^[0-9+() -]{5,30}$/.test(phone)) {
-    showMsg("The phone number can contain only digits, spaces, + ( ) and -.", true);
+    showMsg("Телефонният номер може да съдържа само цифри, интервали, + ( ) и -.", true);
     return;
   }
 
@@ -108,14 +108,14 @@ formEl.addEventListener("submit", async function (e) {
     }
 
     if (res.error) {
-      showMsg("Could not save: " + res.error.message, true);
+      showMsg("Неуспешно запазване: " + res.error.message, true);
     } else {
       rowExists = true;
       websiteEl.value = values.website || "";
-      showMsg("Saved.", false);
+      showMsg("Запазено.", false);
     }
   } catch (err) {
-    showMsg("Something went wrong. Try again.", true);
+    showMsg("Нещо се обърка. Опитай пак.", true);
   } finally {
     saveBtn.disabled = false;
   }

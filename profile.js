@@ -38,7 +38,7 @@ async function init() {
     .maybeSingle();
 
   if (res.error || !res.data) {
-    showMsg("Could not load your profile. Try again later.", true);
+    showMsg("Профилът ти не можа да се зареди. Опитай по-късно.", true);
     return;
   }
 
@@ -68,12 +68,12 @@ formEl.addEventListener("submit", async function (e) {
   try {
     const res = await sb.from("profiles").update(update).eq("id", userId);
     if (res.error) {
-      showMsg("Could not save: " + res.error.message, true);
+      showMsg("Неуспешно запазване: " + res.error.message, true);
     } else {
-      showMsg("Saved.", false);
+      showMsg("Запазено.", false);
     }
   } catch (err) {
-    showMsg("Something went wrong. Try again.", true);
+    showMsg("Нещо се обърка. Опитай пак.", true);
   } finally {
     saveBtn.disabled = false;
   }

@@ -21,7 +21,7 @@ const msgEl = document.getElementById("msg");
 // "Forgot password?" link, shown only in log in mode
 const forgotLink = document.createElement("a");
 forgotLink.href = "forgot-password.html";
-forgotLink.textContent = "Forgot password?";
+forgotLink.textContent = "Забравена парола?";
 forgotLink.style.cssText =
   "display:inline-block;margin-top:8px;font-size:0.85rem;color:var(--accent);text-decoration:none;";
 passEl.closest(".field").appendChild(forgotLink);
@@ -45,19 +45,19 @@ function clearErrors() {
 // Turns technical messages into friendly ones
 function friendly(message) {
   const m = String(message || "").toLowerCase();
-  if (m.includes("invalid login credentials")) return "Wrong email or password.";
-  if (m.includes("email not confirmed")) return "Please confirm your email first. Check your inbox.";
+  if (m.includes("invalid login credentials")) return "Грешен имейл или парола.";
+  if (m.includes("email not confirmed")) return "Първо потвърди имейла си. Провери пощата си.";
   if (m.includes("already registered") || m.includes("already been registered")) {
-    return "This email already has an account. Try logging in.";
+    return "С този имейл вече има акаунт. Опитай да влезеш.";
   }
   if (m.includes("rate limit") || m.includes("too many")) {
-    return "Too many attempts. Please wait a bit and try again.";
+    return "Твърде много опити. Изчакай малко и опитай пак.";
   }
   if (m.includes("password") && m.includes("characters")) {
-    return "The password must be at least 8 characters.";
+    return "Паролата трябва да е поне 8 символа.";
   }
   if (m.includes("fetch") || m.includes("network")) {
-    return "Could not reach the server. Check your internet connection.";
+    return "Няма връзка със сървъра. Провери интернет връзката си.";
   }
   return message;
 }
@@ -70,11 +70,11 @@ function refresh() {
   pwHint.hidden = !signup;
   forgotLink.hidden = signup;
 
-  titleEl.textContent = signup ? "Create your account" : "Welcome back";
+  titleEl.textContent = signup ? "Направи си акаунт" : "Здравей отново";
   leadEl.textContent = signup
-    ? "It takes a minute. Then you can apply to jobs in one tap."
-    : "Log in to find and apply for jobs.";
-  submitBtn.textContent = signup ? "Create account" : "Log in";
+    ? "Отнема една минута. След това кандидатстваш с едно докосване."
+    : "Влез, за да намериш работа и да кандидатстваш.";
+  submitBtn.textContent = signup ? "Създай акаунт" : "Вход";
   passEl.autocomplete = signup ? "new-password" : "current-password";
 
   clearErrors();
@@ -93,8 +93,8 @@ tabEls.forEach(function (t) {
 toggleBtn.addEventListener("click", function () {
   const show = passEl.type === "password";
   passEl.type = show ? "text" : "password";
-  toggleBtn.textContent = show ? "Hide" : "Show";
-  toggleBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  toggleBtn.textContent = show ? "Скрий" : "Покажи";
+  toggleBtn.setAttribute("aria-label", show ? "Скрий паролата" : "Покажи паролата");
 });
 
 // Live hint while choosing a password
@@ -112,21 +112,21 @@ function validate() {
   let ok = true;
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
-    setErr(emailEl, emailErr, "Enter a valid email address.");
+    setErr(emailEl, emailErr, "Въведи валиден имейл адрес.");
     ok = false;
   }
 
   if (mode === "signup") {
     if (nameEl.value.trim() === "") {
-      setErr(nameEl, nameErr, "Write your name.");
+      setErr(nameEl, nameErr, "Напиши как се казваш.");
       ok = false;
     }
     if (passEl.value.length < 8) {
-      setErr(passEl, passErr, "Use at least 8 characters.");
+      setErr(passEl, passErr, "Използвай поне 8 символа.");
       ok = false;
     }
   } else if (passEl.value === "") {
-    setErr(passEl, passErr, "Enter your password.");
+    setErr(passEl, passErr, "Въведи паролата си.");
     ok = false;
   }
 
@@ -144,7 +144,7 @@ formEl.addEventListener("submit", async function (e) {
   const idleText = submitBtn.textContent;
 
   submitBtn.disabled = true;
-  submitBtn.textContent = "Please wait...";
+  submitBtn.textContent = "Момент...";
 
   try {
     if (mode === "login") {
@@ -171,11 +171,11 @@ formEl.addEventListener("submit", async function (e) {
       if (res.data.session) {
         location.href = "profile.html";
       } else {
-        showMsg("Account created! Check your email, confirm it, then log in.", false);
+        showMsg("Акаунтът е създаден! Провери имейла си, потвърди го и влез.", false);
       }
     }
   } catch (err) {
-    showMsg("Something went wrong. Try again.", true);
+    showMsg("Нещо се обърка. Опитай пак.", true);
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = idleText;

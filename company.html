@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Company details - instajob-bg</title>
+  <title>Данни за фирмата - instajob-bg</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
 </head>
@@ -15,35 +15,35 @@
 
   <main class="auth-page">
     <div class="auth-card">
-      <h2>Company details</h2>
+      <h2>Данни за фирмата</h2>
       <p class="note">
-        This is shown to everyone on your job pages. Use a business phone number,
-        not a private one.
+        Това се показва на всички в обявите ти. Използвай служебен телефонен
+        номер, не личен.
       </p>
       <p class="note" id="blocked" hidden></p>
 
       <form id="companyForm" hidden>
-        <label>About the company
+        <label>За фирмата
           <textarea id="about" maxlength="600" rows="5"
-                    placeholder="What you do, what the team is like, why teens would like to work with you"></textarea>
+                    placeholder="С какво се занимавате, какъв е екипът, защо тийнейджърите биха искали да работят при вас"></textarea>
         </label>
 
-        <label>Address
+        <label>Адрес
           <input type="text" id="address" maxlength="120"
-                 placeholder="Street and number, city">
+                 placeholder="Улица и номер, град">
         </label>
 
-        <label>Phone number for contact
+        <label>Телефон за връзка
           <input type="tel" id="phone" maxlength="30"
                  placeholder="+359 ...">
         </label>
 
-        <label>Website (optional)
+        <label>Уебсайт (по желание)
           <input type="text" id="website" maxlength="100"
                  placeholder="https://www.example.com">
         </label>
 
-        <button type="submit" id="saveBtn">Save</button>
+        <button type="submit" id="saveBtn">Запази</button>
       </form>
 
       <p id="msg"></p>

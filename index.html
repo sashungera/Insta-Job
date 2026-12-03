@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,58 +15,58 @@
 
   <section class="hero" id="hero">
     <div class="center">
-      <h1>Find your first job</h1>
-      <p class="sub">Part-time and seasonal jobs for 16-18 year olds</p>
+      <h1>Намери първата си работа</h1>
+      <p class="sub">Работа на непълен ден и сезонна работа за младежи на 16–18 години</p>
 
       <div class="search">
         <div class="filters">
-          <label>Kind of job
+          <label>Вид работа
             <select id="role">
-              <option value="">Any job</option>
-              <option value="waiter">Waiter</option>
-              <option value="cook">Cook / fast food</option>
-              <option value="loader">Carrying things</option>
-              <option value="barista">Barista</option>
-              <option value="shop">Shop assistant</option>
-              <option value="other">Other</option>
+              <option value="">Всякаква работа</option>
+              <option value="waiter">Сервитьор</option>
+              <option value="cook">Готвач / бързо хранене</option>
+              <option value="loader">Носене и товарене</option>
+              <option value="barista">Бариста</option>
+              <option value="shop">Продавач</option>
+              <option value="other">Друго</option>
             </select>
           </label>
 
-          <label>City
+          <label>Град
             <select id="city">
-              <option value="">Any city</option>
-              <option>Sofia</option>
-              <option>Plovdiv</option>
-              <option>Varna</option>
-              <option>Burgas</option>
+              <option value="">Всеки град</option>
+              <option value="Sofia">София</option>
+              <option value="Plovdiv">Пловдив</option>
+              <option value="Varna">Варна</option>
+              <option value="Burgas">Бургас</option>
             </select>
           </label>
 
-          <label>Type
+          <label>Вид заетост
             <select id="type">
-              <option value="">Any type</option>
-              <option value="part-time">Part-time</option>
-              <option value="one-day">One-day gig</option>
-              <option value="seasonal">Seasonal</option>
+              <option value="">Всякаква</option>
+              <option value="part-time">На непълен ден</option>
+              <option value="one-day">Еднодневна</option>
+              <option value="seasonal">Сезонна</option>
             </select>
           </label>
 
           <div class="days">
-            <div class="field-title">Days you can work</div>
+            <div class="field-title">В кои дни можеш да работиш</div>
             <div class="day-chips" id="dayChips">
-              <button type="button" class="chip" data-day="mon" title="Monday">Mon</button>
-              <button type="button" class="chip" data-day="tue" title="Tuesday">Tue</button>
-              <button type="button" class="chip" data-day="wed" title="Wednesday">Wed</button>
-              <button type="button" class="chip" data-day="thu" title="Thursday">Thu</button>
-              <button type="button" class="chip" data-day="fri" title="Friday">Fri</button>
-              <button type="button" class="chip" data-day="sat" title="Saturday">Sat</button>
-              <button type="button" class="chip" data-day="sun" title="Sunday">Sun</button>
+              <button type="button" class="chip" data-day="mon" title="Понеделник">Пн</button>
+              <button type="button" class="chip" data-day="tue" title="Вторник">Вт</button>
+              <button type="button" class="chip" data-day="wed" title="Сряда">Ср</button>
+              <button type="button" class="chip" data-day="thu" title="Четвъртък">Чт</button>
+              <button type="button" class="chip" data-day="fri" title="Петък">Пт</button>
+              <button type="button" class="chip" data-day="sat" title="Събота">Сб</button>
+              <button type="button" class="chip" data-day="sun" title="Неделя">Нд</button>
             </div>
           </div>
 
           <div class="time">
             <div class="field-title">
-              Hours you can work: <b id="timeText">06:00 - 22:00</b>
+              В кои часове можеш да работиш: <b id="timeText">06:00 - 22:00</b>
             </div>
             <div class="range-wrap">
               <div class="range-track"></div>
@@ -80,8 +80,8 @@
           </div>
         </div>
 
-        <button id="go" disabled>Search jobs</button>
-        <p class="hint" id="hint">Choose at least one filter to search</p>
+        <button id="go" disabled>Търси обяви</button>
+        <p class="hint" id="hint">Избери поне един филтър, за да търсиш</p>
       </div>
     </div>
   </section>

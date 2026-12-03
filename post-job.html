@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create a job - instajob-bg</title>
+  <title>Създай обява - instajob-bg</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
   <style>
@@ -46,81 +46,81 @@
 
   <main class="auth-page">
     <div class="auth-card wide">
-      <a href="my-jobs.html" class="back">&larr; Back to my jobs</a>
+      <a href="my-jobs.html" class="back">&larr; Обратно към моите обяви</a>
 
-      <h2 id="formTitle">Create a job</h2>
+      <h2 id="formTitle">Създай обява</h2>
       <p class="note" id="blocked" hidden></p>
 
       <form id="jobForm" hidden>
-        <label>Job title
-          <input type="text" id="title" maxlength="80" placeholder="For example: Waiter">
+        <label>Име на обявата
+          <input type="text" id="title" maxlength="80" placeholder="Например: Сервитьор">
         </label>
 
         <div class="two">
-          <label>Kind of job
+          <label>Вид работа
             <select id="role">
-              <option value="waiter">Waiter</option>
-              <option value="cook">Cook / fast food</option>
-              <option value="loader">Carrying things</option>
-              <option value="barista">Barista</option>
-              <option value="shop">Shop assistant</option>
-              <option value="other">Other</option>
+              <option value="waiter">Сервитьор</option>
+              <option value="cook">Готвач / бързо хранене</option>
+              <option value="loader">Носене и товарене</option>
+              <option value="barista">Бариста</option>
+              <option value="shop">Продавач</option>
+              <option value="other">Друго</option>
             </select>
           </label>
 
-          <label>City
+          <label>Град
             <select id="city">
-              <option>Sofia</option>
-              <option>Plovdiv</option>
-              <option>Varna</option>
-              <option>Burgas</option>
+              <option value="Sofia">София</option>
+              <option value="Plovdiv">Пловдив</option>
+              <option value="Varna">Варна</option>
+              <option value="Burgas">Бургас</option>
             </select>
           </label>
         </div>
 
-        <label>Type
+        <label>Вид заетост
           <select id="type">
-            <option value="part-time">Part-time</option>
-            <option value="one-day">One-day gig</option>
-            <option value="seasonal">Seasonal</option>
+            <option value="part-time">На непълен ден</option>
+            <option value="one-day">Еднодневна</option>
+            <option value="seasonal">Сезонна</option>
           </select>
         </label>
 
-        <div class="field-title" style="margin-top:14px">Working days</div>
+        <div class="field-title" style="margin-top:14px">Работни дни</div>
         <div class="day-chips" id="dayChips">
-          <button type="button" class="chip" data-day="mon">Mon</button>
-          <button type="button" class="chip" data-day="tue">Tue</button>
-          <button type="button" class="chip" data-day="wed">Wed</button>
-          <button type="button" class="chip" data-day="thu">Thu</button>
-          <button type="button" class="chip" data-day="fri">Fri</button>
-          <button type="button" class="chip" data-day="sat">Sat</button>
-          <button type="button" class="chip" data-day="sun">Sun</button>
+          <button type="button" class="chip" data-day="mon">Пн</button>
+          <button type="button" class="chip" data-day="tue">Вт</button>
+          <button type="button" class="chip" data-day="wed">Ср</button>
+          <button type="button" class="chip" data-day="thu">Чт</button>
+          <button type="button" class="chip" data-day="fri">Пт</button>
+          <button type="button" class="chip" data-day="sat">Сб</button>
+          <button type="button" class="chip" data-day="sun">Нд</button>
         </div>
 
         <div class="two">
-          <label>Shift starts
+          <label>Смяната започва
             <select id="startHour"></select>
           </label>
-          <label>Shift ends
+          <label>Смяната свършва
             <select id="endHour"></select>
           </label>
         </div>
 
         <div class="two">
-          <label>Pay
-            <input type="text" id="pay" maxlength="40" placeholder="For example: 8 EUR/h">
+          <label>Заплащане
+            <input type="text" id="pay" maxlength="40" placeholder="Например: 8 евро/час">
           </label>
-          <label>Hours (optional)
-            <input type="text" id="hours" maxlength="40" placeholder="For example: 15 h/week">
+          <label>Часове (по желание)
+            <input type="text" id="hours" maxlength="40" placeholder="Например: 15 часа/седмица">
           </label>
         </div>
 
-        <label>Description (optional)
+        <label>Описание (по желание)
           <textarea id="description" maxlength="500" rows="3"
-                    placeholder="A few words about the job. No private phone numbers."></textarea>
+                    placeholder="Няколко думи за работата. Без лични телефонни номера."></textarea>
         </label>
 
-        <button type="submit" id="saveBtn">Post job</button>
+        <button type="submit" id="saveBtn">Публикувай обявата</button>
       </form>
 
       <p id="msg"></p>

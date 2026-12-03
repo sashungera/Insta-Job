@@ -1,10 +1,10 @@
 const roleNames = {
-  waiter: "Waiter",
-  cook: "Cook / fast food",
-  loader: "Carrying things",
-  barista: "Barista",
-  shop: "Shop assistant",
-  other: "Other"
+  waiter: "Сервитьор",
+  cook: "Готвач / бързо хранене",
+  loader: "Носене и товарене",
+  barista: "Бариста",
+  shop: "Продавач",
+  other: "Друго"
 };
 
 const roleColors = {
@@ -17,24 +17,24 @@ const roleColors = {
 };
 
 const roleEmojis = {
-  waiter: "\uD83C\uDF7D\uFE0F",
-  cook: "\uD83C\uDF54",
-  loader: "\uD83D\uDCE6",
-  barista: "\u2615",
-  shop: "\uD83D\uDECD\uFE0F",
-  other: "\u2728"
+  waiter: "🍽️",
+  cook: "🍔",
+  loader: "📦",
+  barista: "☕",
+  shop: "🛍️",
+  other: "✨"
 };
 
 const dayNames = {
-  mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu",
-  fri: "Fri", sat: "Sat", sun: "Sun"
+  mon: "Пн", tue: "Вт", wed: "Ср", thu: "Чт",
+  fri: "Пт", sat: "Сб", sun: "Нд"
 };
 
 const statusNames = {
-  new: "Sent",
-  seen: "Seen by the company",
-  accepted: "Accepted",
-  rejected: "Not accepted"
+  new: "Изпратена",
+  seen: "Видяна от фирмата",
+  accepted: "Приета",
+  rejected: "Не е приета"
 };
 
 const msgEl = document.getElementById("msg");
@@ -83,24 +83,24 @@ function setMode(newMode, application) {
   appliedBox.hidden = true;
   applyNote.hidden = true;
   applyBtn.hidden = false;
-  applyBtn.textContent = "Apply";
+  applyBtn.textContent = "Кандидатствай";
 
   if (mode === "guest") {
-    applyBtn.textContent = "Log in to apply";
+    applyBtn.textContent = "Влез, за да кандидатстваш";
   } else if (mode === "employer") {
     applyBtn.hidden = true;
     applyNote.hidden = false;
-    applyNote.textContent = "Company accounts cannot apply to jobs.";
+    applyNote.textContent = "Фирмените акаунти не могат да кандидатстват.";
   } else if (mode === "error") {
     applyBtn.hidden = true;
     applyNote.hidden = false;
-    applyNote.textContent = "Could not check your account. Try again later.";
+    applyNote.textContent = "Акаунтът ти не можа да се провери. Опитай по-късно.";
   } else if (mode === "applied") {
     applyBtn.hidden = true;
     appliedBox.hidden = false;
     appliedText.textContent =
-      "You applied on " + new Date(application.created_at).toLocaleDateString() +
-      ". Status: " + (statusNames[application.status] || application.status) + ".";
+      "Кандидатурата е изпратена на " + formatDate(application.created_at) +
+      ". Статус: " + (statusNames[application.status] || application.status) + ".";
   }
 }
 
@@ -176,24 +176,24 @@ applyForm.addEventListener("submit", async function (e) {
 
     if (res.error) {
       if (res.error.code === "23505") {
-        showApplyMsg("You already applied to this job.", true);
+        showApplyMsg("За тази обява вече има изпратена кандидатура.", true);
       } else {
-        showApplyMsg("Could not send: " + res.error.message, true);
+        showApplyMsg("Неуспешно изпращане: " + res.error.message, true);
       }
     } else {
       applyForm.reset();
       setMode("applied", { created_at: new Date().toISOString(), status: "new" });
-      showApplyMsg("Application sent. Good luck!", false);
+      showApplyMsg("Кандидатурата е изпратена. Успех!", false);
     }
   } catch (err) {
-    showApplyMsg("Something went wrong. Try again.", true);
+    showApplyMsg("Нещо се обърка. Опитай пак.", true);
   } finally {
     sendBtn.disabled = false;
   }
 });
 
 withdrawBtn.addEventListener("click", async function () {
-  if (!confirm("Withdraw your application?")) return;
+  if (!confirm("Да оттегля ли кандидатурата ти?")) return;
 
   const res = await sb
     .from("applications")
@@ -202,10 +202,10 @@ withdrawBtn.addEventListener("click", async function () {
     .eq("applicant_id", session.user.id);
 
   if (res.error) {
-    showApplyMsg("Could not withdraw: " + res.error.message, true);
+    showApplyMsg("Неуспешно оттегляне: " + res.error.message, true);
   } else {
     setMode("can");
-    showApplyMsg("Application withdrawn.", false);
+    showApplyMsg("Кандидатурата е оттеглена.", false);
   }
 });
 
@@ -240,7 +240,7 @@ async function loadCompany(employerId) {
     aboutEl.hidden = false;
   }
   if (c.address) {
-    addrEl.textContent = "Address: " + c.address;
+    addrEl.textContent = "Адрес: " + c.address;
     addrEl.hidden = false;
   }
   if (c.phone) {
@@ -279,7 +279,7 @@ async function loadMore(employerId) {
     t.textContent = j.title;
     const s = document.createElement("div");
     s.className = "s";
-    s.textContent = j.city;
+    s.textContent = cityLabel(j.city);
     left.appendChild(t);
     left.appendChild(s);
 
@@ -298,7 +298,7 @@ async function init() {
   jobId = new URLSearchParams(location.search).get("id");
 
   if (!jobId || !/^[0-9a-f-]{36}$/i.test(jobId)) {
-    showMsg("Job not found.", true);
+    showMsg("Обявата не е намерена.", true);
     return;
   }
 
@@ -309,7 +309,7 @@ async function init() {
     .maybeSingle();
 
   if (res.error || !res.data) {
-    showMsg("This job was not found or is no longer available.", true);
+    showMsg("Тази обява не е намерена или вече не е налична.", true);
     return;
   }
 
@@ -325,10 +325,10 @@ async function init() {
 
   const tags = document.getElementById("jobTags");
   addTag(tags, roleNames[j.role]);
-  addTag(tags, j.type);
+  addTag(tags, typeLabel(j.type));
 
   document.getElementById("jobPay").textContent = j.pay;
-  document.getElementById("jobCity").textContent = j.city;
+  document.getElementById("jobCity").textContent = cityLabel(j.city);
   document.getElementById("jobShift").textContent = pad(j.start_hour) + " - " + pad(j.end_hour);
   document.getElementById("jobDays").textContent = j.days
     .map(function (d) { return dayNames[d]; })

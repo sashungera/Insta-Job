@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact - instajob-bg</title>
+  <title>Контакти - instajob-bg</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
 </head>
@@ -14,59 +14,59 @@
   </header>
 
   <main class="page">
-    <h1>Contact us</h1>
-    <p class="lead">Questions, ideas or a problem with a job? Write to us.</p>
+    <h1>Свържи се с нас</h1>
+    <p class="lead">Въпроси, идеи или проблем с някоя обява? Пиши ни.</p>
 
     <div class="cards">
       <div class="info-card">
-        <div class="k">Email</div>
+        <div class="k">Имейл</div>
         <a id="cEmail"></a>
       </div>
       <div class="info-card" id="phoneCard" hidden>
-        <div class="k">Phone</div>
+        <div class="k">Телефон</div>
         <a id="cPhone"></a>
       </div>
       <div class="info-card" id="addrCard" hidden>
-        <div class="k">Address</div>
+        <div class="k">Адрес</div>
         <div class="v" id="cAddress"></div>
       </div>
     </div>
 
     <section class="box" id="companies">
-      <h2>Are you a company?</h2>
+      <h2>Фирма ли си?</h2>
       <p>
-        Company accounts are created by us after we check the company. Write to us
-        with your company name, city and a phone number, and we will get back to you.
+        Фирмените акаунти се създават от нас, след като проверим фирмата. Пиши ни
+        с името на фирмата, града и телефонен номер и ще се свържем с теб.
       </p>
-      <a class="btn" id="cEmailBtn">Write to us</a>
+      <a class="btn" id="cEmailBtn">Пиши ни</a>
     </section>
 
     <section class="box">
-      <h2>Quick answers</h2>
+      <h2>Бързи отговори</h2>
 
       <details>
-        <summary>Who is instajob for?</summary>
-        <p>Teenagers aged 16-18 who are looking for their first job, and companies that want to hire them.</p>
+        <summary>За кого е instajob?</summary>
+        <p>За тийнейджъри на 16–18 години, които търсят първата си работа, и за фирми, които искат да ги наемат.</p>
       </details>
 
       <details>
-        <summary>Who can see my profile?</summary>
-        <p>Only a company you apply to. Companies cannot browse teenagers' profiles.</p>
+        <summary>Кой може да вижда профила ми?</summary>
+        <p>Само фирма, при която кандидатстваш. Фирмите не могат да разглеждат профилите на тийнейджърите.</p>
       </details>
 
       <details>
-        <summary>How do I delete my account?</summary>
-        <p>Write to us from the email you signed up with and ask us to delete your account and data.</p>
+        <summary>Как да изтрия акаунта си?</summary>
+        <p>Пиши ни от имейла от регистрацията си и поискай да изтрием акаунта и данните ти.</p>
       </details>
 
       <details>
-        <summary>A job looks wrong or unsafe. What should I do?</summary>
-        <p>Send us the link to the job and tell us what looks wrong. We will check it and take it down if needed.</p>
+        <summary>Една обява изглежда нередна или опасна. Какво да направя?</summary>
+        <p>Изпрати ни връзката към обявата и ни кажи какво те притеснява. Ще я проверим и ще я свалим, ако е нужно.</p>
       </details>
 
       <details>
-        <summary>How does a company get an account?</summary>
-        <p>Write to us using the button above. We check the company first and then create the account.</p>
+        <summary>Как една фирма получава акаунт?</summary>
+        <p>Пише ни с бутона по-горе. Първо проверяваме фирмата, а след това създаваме акаунта.</p>
       </details>
     </section>
   </main>
@@ -81,7 +81,7 @@
     emailLink.href = "mailto:" + SITE.email;
 
     document.getElementById("cEmailBtn").href =
-      "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Company account request");
+      "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Заявка за фирмен акаунт");
 
     if (SITE.phone) {
       const phone = document.getElementById("cPhone");

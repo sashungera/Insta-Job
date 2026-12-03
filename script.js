@@ -2,17 +2,17 @@
 let jobs = [];
 
 const dayNames = {
-  mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu",
-  fri: "Fri", sat: "Sat", sun: "Sun"
+  mon: "Пн", tue: "Вт", wed: "Ср", thu: "Чт",
+  fri: "Пт", sat: "Сб", sun: "Нд"
 };
 
 const roleNames = {
-  waiter: "Waiter",
-  cook: "Cook / fast food",
-  loader: "Carrying things",
-  barista: "Barista",
-  shop: "Shop assistant",
-  other: "Other"
+  waiter: "Сервитьор",
+  cook: "Готвач / бързо хранене",
+  loader: "Носене и товарене",
+  barista: "Бариста",
+  shop: "Продавач",
+  other: "Друго"
 };
 
 // Soft background color of the card photo for each kind of job
@@ -26,12 +26,12 @@ const roleColors = {
 };
 
 const roleEmojis = {
-  waiter: "\uD83C\uDF7D\uFE0F",
-  cook: "\uD83C\uDF54",
-  loader: "\uD83D\uDCE6",
-  barista: "\u2615",
-  shop: "\uD83D\uDECD\uFE0F",
-  other: "\u2728"
+  waiter: "🍽️",
+  cook: "🍔",
+  loader: "📦",
+  barista: "☕",
+  shop: "🛍️",
+  other: "✨"
 };
 
 const MIN_HOUR = 6;
@@ -121,7 +121,7 @@ async function loadJobs() {
     .order("created_at", { ascending: false });
 
   if (res.error) {
-    return "Could not load jobs. Try again.";
+    return "Обявите не се заредиха. Опитай пак.";
   }
 
   jobs = res.data.map(function (j) {
@@ -150,19 +150,19 @@ function render(list) {
   if (list.length === 0) {
     countEl.textContent = "";
     resultsEl.innerHTML =
-      '<div class="empty">No jobs match these filters yet. ' +
-      "Try changing one of them.</div>";
+      '<div class="empty">Няма обяви с тези филтри. ' +
+      "Опитай да промениш някой от тях.</div>";
     return;
   }
 
-  countEl.textContent = list.length + " job(s) found";
+  countEl.textContent = "Намерени обяви: " + list.length;
 
   list.forEach(function (j) {
     const dayText = j.days
       .map(function (d) { return dayNames[d]; })
       .join(", ");
 
-    const meta = esc(j.city) + " - " + pad(j.start) + " to " + pad(j.end) +
+    const meta = esc(cityLabel(j.city)) + " - " + pad(j.start) + " до " + pad(j.end) +
       (j.hours ? " - " + esc(j.hours) : "");
 
     const link = "job.html?id=" + encodeURIComponent(j.id);
@@ -177,12 +177,12 @@ function render(list) {
           '<div class="meta">' + meta + "</div>" +
           '<div class="tags">' +
             '<span class="tag">' + roleNames[j.role] + "</span>" +
-            '<span class="tag">' + esc(j.type) + "</span>" +
+            '<span class="tag">' + esc(typeLabel(j.type)) + "</span>" +
             '<span class="tag">' + dayText + "</span>" +
           "</div>" +
           '<div class="bottom">' +
             '<span class="pay">' + esc(j.pay) + "</span>" +
-            '<a class="apply" href="' + link + '">Details</a>' +
+            '<a class="apply" href="' + link + '">Подробности</a>' +
           "</div>" +
         "</div>" +
       "</div>";

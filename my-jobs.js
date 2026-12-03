@@ -4,10 +4,10 @@ const myJobsEl = document.getElementById("myJobs");
 const msgEl = document.getElementById("msg");
 
 const statusLabels = {
-  new: "New",
-  seen: "Seen",
-  accepted: "Accepted",
-  rejected: "Not accepted"
+  new: "Нова",
+  seen: "Видяна",
+  accepted: "Приета",
+  rejected: "Не е приета"
 };
 
 let userId = null;
@@ -49,8 +49,8 @@ function renderApplicant(a) {
 
   const left = el("div");
   left.appendChild(el("div", a.status === "new" ? "n new" : "n",
-    (p.full_name || "No name given") + (p.city ? " - " + p.city : "")));
-  left.appendChild(el("div", "m", "Applied on " + new Date(a.created_at).toLocaleDateString()));
+    (p.full_name || "Няма въведено име") + (p.city ? " - " + cityLabel(p.city) : "")));
+  left.appendChild(el("div", "m", "Кандидатствал на " + formatDate(a.created_at)));
 
   link.appendChild(left);
   link.appendChild(el("span", "badge", statusLabels[a.status] || a.status));
@@ -64,7 +64,7 @@ async function toggleApplicants(job, wrap) {
     return;
   }
 
-  const panel = el("div", "apps", "Loading...");
+  const panel = el("div", "apps", "Зареждане...");
   wrap.appendChild(panel);
 
   const res = await sb
@@ -76,12 +76,12 @@ async function toggleApplicants(job, wrap) {
   panel.textContent = "";
 
   if (res.error) {
-    panel.textContent = "Could not load applications.";
+    panel.textContent = "Кандидатурите не можаха да се заредят.";
     return;
   }
 
   if (res.data.length === 0) {
-    panel.textContent = "No applications yet.";
+    panel.textContent = "Още няма кандидатури.";
     return;
   }
 
@@ -94,31 +94,31 @@ function renderJob(job, total, fresh) {
   const wrap = el("div", "job-wrap");
   const row = el("div", "my-job");
 
-  let countText = total + " application(s)";
-  if (fresh > 0) countText += " (" + fresh + " new)";
+  let countText = "Кандидатури: " + total;
+  if (fresh > 0) countText += " (" + fresh + " нови)";
 
   const info = el("div");
   info.appendChild(el("div", "t", job.title));
   info.appendChild(el("div", "s",
-    job.city + " - " + (job.active ? "Visible" : "Hidden") + " - " + countText));
+    cityLabel(job.city) + " - " + (job.active ? "Видима" : "Скрита") + " - " + countText));
 
   const btns = el("div", "btns");
 
-  btns.appendChild(smallBtn("Applicants", function () {
+  btns.appendChild(smallBtn("Кандидати", function () {
     toggleApplicants(job, wrap);
   }));
 
-  btns.appendChild(smallBtn("Edit", function () {
+  btns.appendChild(smallBtn("Редактирай", function () {
     location.href = "post-job.html?edit=" + encodeURIComponent(job.id);
   }));
 
-  btns.appendChild(smallBtn(job.active ? "Hide" : "Show", async function () {
+  btns.appendChild(smallBtn(job.active ? "Скрий" : "Покажи", async function () {
     await sb.from("jobs").update({ active: !job.active }).eq("id", job.id);
     loadMyJobs();
   }));
 
-  btns.appendChild(smallBtn("Delete", async function () {
-    if (!confirm("Delete this job and its applications?")) return;
+  btns.appendChild(smallBtn("Изтрий", async function () {
+    if (!confirm("Да изтрия ли тази обява и кандидатурите към нея?")) return;
     await sb.from("jobs").delete().eq("id", job.id);
     loadMyJobs();
   }));
@@ -139,12 +139,12 @@ async function loadMyJobs() {
   myJobsEl.innerHTML = "";
 
   if (res.error) {
-    myJobsEl.textContent = "Could not load your jobs.";
+    myJobsEl.textContent = "Обявите ти не можаха да се заредят.";
     return;
   }
 
   if (res.data.length === 0) {
-    myJobsEl.textContent = "You have not posted any jobs yet. Click \"Create a job\" to add your first one.";
+    myJobsEl.textContent = "Още нямаш публикувани обяви. Натисни „Създай обява“, за да добавиш първата.";
     return;
   }
 
@@ -188,17 +188,17 @@ async function init() {
     .maybeSingle();
 
   if (res.error || !res.data) {
-    block("Could not load your account. Try again later.");
+    block("Акаунтът ти не можа да се зареди. Опитай по-късно.");
     return;
   }
 
   if (res.data.role !== "employer") {
-    block("Only job place accounts have jobs.");
+    block("Само фирмени акаунти имат обяви.");
     return;
   }
 
   if (!res.data.verified) {
-    block("Your account is waiting for approval.");
+    block("Акаунтът ти чака одобрение.");
     return;
   }
 
@@ -206,8 +206,8 @@ async function init() {
 
   // Message after creating or editing a job
   const done = new URLSearchParams(location.search).get("done");
-  if (done === "posted") showMsg("Job posted. It is now visible on the home page.", false);
-  if (done === "saved") showMsg("Changes saved.", false);
+  if (done === "posted") showMsg("Обявата е публикувана. Вече се вижда на началната страница.", false);
+  if (done === "saved") showMsg("Промените са запазени.", false);
   if (done) history.replaceState(null, "", "my-jobs.html");
 
   loadMyJobs();

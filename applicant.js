@@ -4,10 +4,10 @@ const statusEl = document.getElementById("status");
 const savedEl = document.getElementById("saved");
 
 const statusLabels = {
-  new: "New",
-  seen: "Seen",
-  accepted: "Accepted",
-  rejected: "Not accepted"
+  new: "Нова",
+  seen: "Видяна",
+  accepted: "Приета",
+  rejected: "Не е приета"
 };
 
 function el(tag, className, text) {
@@ -36,7 +36,7 @@ async function init() {
   const appId = new URLSearchParams(location.search).get("id");
 
   if (!appId || !/^[0-9a-f-]{36}$/i.test(appId)) {
-    showMsg("Applicant not found.", true);
+    showMsg("Кандидатът не е намерен.", true);
     return;
   }
 
@@ -55,7 +55,7 @@ async function init() {
     .maybeSingle();
 
   if (prof.error || !prof.data || prof.data.role !== "employer" || !prof.data.verified) {
-    showMsg("Only approved job place accounts can see applicants.", true);
+    showMsg("Само одобрени фирмени акаунти могат да виждат кандидатите.", true);
     return;
   }
 
@@ -67,7 +67,7 @@ async function init() {
     .maybeSingle();
 
   if (res.error || !res.data) {
-    showMsg("Applicant not found.", true);
+    showMsg("Кандидатът не е намерен.", true);
     return;
   }
 
@@ -76,24 +76,24 @@ async function init() {
   const job = a.jobs || {};
 
   document.getElementById("backLink").href = "my-jobs.html?open=" + encodeURIComponent(a.job_id);
-  document.title = (p.full_name || "Applicant") + " - instajob-bg";
+  document.title = (p.full_name || "Кандидат") + " - instajob-bg";
 
-  document.getElementById("aName").textContent = p.full_name || "No name given";
-  document.getElementById("aCity").textContent = p.city || "";
+  document.getElementById("aName").textContent = p.full_name || "Няма въведено име";
+  document.getElementById("aCity").textContent = p.city ? cityLabel(p.city) : "";
 
   const profileRows = document.getElementById("profileRows");
   let any = false;
-  any = addRow(profileRows, "School", p.school) || any;
-  any = addRow(profileRows, "Experience", p.experience) || any;
-  any = addRow(profileRows, "Skills", p.skills) || any;
-  any = addRow(profileRows, "About", p.about) || any;
+  any = addRow(profileRows, "Училище", p.school) || any;
+  any = addRow(profileRows, "Опит", p.experience) || any;
+  any = addRow(profileRows, "Умения", p.skills) || any;
+  any = addRow(profileRows, "За кандидата", p.about) || any;
   if (!any) document.getElementById("noProfile").hidden = false;
 
   const appRows = document.getElementById("appRows");
-  addRow(appRows, "Job", job.title ? job.title + (job.city ? " - " + job.city : "") : "");
-  addRow(appRows, "Applied on", new Date(a.created_at).toLocaleDateString());
-  addRow(appRows, "Message", a.message);
-  addRow(appRows, "Contact", a.contact);
+  addRow(appRows, "Обява", job.title ? job.title + (job.city ? " - " + cityLabel(job.city) : "") : "");
+  addRow(appRows, "Кандидатствал на", formatDate(a.created_at));
+  addRow(appRows, "Съобщение", a.message);
+  addRow(appRows, "Връзка", a.contact);
 
   Object.keys(statusLabels).forEach(function (key) {
     const o = document.createElement("option");
@@ -106,7 +106,7 @@ async function init() {
   statusEl.addEventListener("change", async function () {
     savedEl.textContent = "";
     const upd = await sb.from("applications").update({ status: statusEl.value }).eq("id", a.id);
-    savedEl.textContent = upd.error ? "Could not save the status." : "Saved.";
+    savedEl.textContent = upd.error ? "Статусът не можа да се запази." : "Запазено.";
   });
 
   boxEl.hidden = false;

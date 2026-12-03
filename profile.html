@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My profile - instajob-bg</title>
+  <title>Моят профил - instajob-bg</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
 </head>
@@ -15,56 +15,56 @@
 
   <main class="auth-page">
     <div class="auth-card">
-      <h2>My profile</h2>
+      <h2>Моят профил</h2>
       <p class="note">
-        Everything here is optional. Keep it short.
-        Do not write your phone number or home address.
+        Всичко тук е по желание. Пиши кратко.
+        Не пиши телефонния си номер или домашния си адрес.
       </p>
 
       <p class="note" id="employerNote" hidden>
-        Company accounts are managed by instajob. Contact us to change your details.
+        Фирмените акаунти се управляват от instajob. Свържи се с нас, ако искаш да промениш данните си.
       </p>
 
       <form id="profileForm">
-        <label>Your name (first name is enough)
+        <label>Как се казваш? (достатъчно е малкото име)
           <input type="text" id="fullName" maxlength="80">
         </label>
 
-        <label>City
+        <label>Град
           <select id="city">
-            <option value="">Choose city</option>
-            <option>Sofia</option>
-            <option>Plovdiv</option>
-            <option>Varna</option>
-            <option>Burgas</option>
+            <option value="">Избери град</option>
+            <option value="Sofia">София</option>
+            <option value="Plovdiv">Пловдив</option>
+            <option value="Varna">Варна</option>
+            <option value="Burgas">Бургас</option>
           </select>
         </label>
 
-        <label>Where do you study?
+        <label>Къде учиш?
           <input type="text" id="school" maxlength="100"
-                 placeholder="School or university, grade or year">
+                 placeholder="Училище или университет, клас или курс">
         </label>
 
-        <label>Experience
+        <label>Опит
           <textarea id="experience" maxlength="300" rows="3"
-                    placeholder="Any jobs, volunteering, school projects, sports..."></textarea>
+                    placeholder="Работа, доброволчество, училищни проекти, спорт..."></textarea>
         </label>
 
-        <label>Skills
+        <label>Умения
           <textarea id="skills" maxlength="200" rows="2"
-                    placeholder="Languages, working with people, computers..."></textarea>
+                    placeholder="Езици, работа с хора, компютри..."></textarea>
         </label>
 
-        <label>Anything else about you
+        <label>Нещо друго за теб
           <textarea id="about" maxlength="300" rows="3"
-                    placeholder="A few words so a company gets to know you"></textarea>
+                    placeholder="Няколко думи, с които фирмата да те опознае"></textarea>
         </label>
 
-        <button type="submit" id="saveBtn">Save</button>
+        <button type="submit" id="saveBtn">Запази</button>
       </form>
 
       <p id="msg"></p>
-      <p class="note">Companies will see your profile only when you apply to one of their jobs.</p>
+      <p class="note">Фирмите виждат профила ти само когато кандидатстваш при тях.</p>
     </div>
   </main>
 
